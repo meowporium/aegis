@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  border-color: theme("colors.line");
+}
+
+body {
+  background-color: theme("colors.void");
+  color: theme("colors.ink.primary");
+  font-family: var(--font-body);
+  background-image:
+    linear-gradient(rgba(76, 224, 210, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(76, 224, 210, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Thin scrollbars that match the console aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: theme("colors.void");
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.line-bright");
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme("colors.cyan.dim");
+}
+
+/* Visible keyboard focus everywhere — this is an operator console, not a marketing site */
+:focus-visible {
+  outline: 2px solid theme("colors.cyan.DEFAULT");
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tactical-card {
+  background-color: theme("colors.surface");
+  border: 1px solid theme("colors.line");
+}
+
+.tactical-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: theme("colors.ink.muted");
+}
